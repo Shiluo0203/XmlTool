@@ -1,0 +1,982 @@
+/* ==========================================================================
+ * XmlTool UI skin —— 参照 SSHTools 的浅色现代扁平风
+ *   背景 #f5f6f8 / 白色卡片 / 1px 边框 #dfe4ec / 圆角 14px / 主色 #3d4756（石墨灰）
+ *   控件高度 32（小 28），字体 13px Microsoft YaHei UI，无重阴影
+ * 加载顺序：放在 index-iBgNcBhi.css 与 override.css 之后
+ * ========================================================================== */
+
+:root {
+  --bg: #f5f6f8;
+  --card: #ffffff;
+  --card-soft: #fbfcfe;
+  --border: #dfe4ec;
+  --border-soft: #eef0f4;
+  --border-input: #e2e1de;
+  --text: #1f2933;
+  --text-muted: #596168;
+  --text-soft: #8b95a5;
+  --accent: #3d4756;
+  --accent-hover: #2b3442;
+  --accent-soft: #edf0f4;
+  --hover: #f2f5f9;
+
+  --el-color-primary: #3d4756;
+  --el-color-primary-light-3: #6b7686;
+  --el-color-primary-light-5: #98a1af;
+  --el-color-primary-light-7: #c4cbd6;
+  --el-color-primary-light-8: #d8dde5;
+  --el-color-primary-light-9: #eef1f5;
+  --el-color-primary-dark-2: #2b3442;
+  --el-border-radius-base: 7px;
+  --el-border-radius-small: 6px;
+  --el-border-color: #dfe4ec;
+  --el-border-color-light: #eef0f4;
+  --el-border-color-lighter: #f3f5f9;
+  --el-text-color-primary: #1f2933;
+  --el-text-color-regular: #596168;
+  --el-text-color-secondary: #8b95a5;
+  --el-fill-color-light: #f7f8fa;
+  --el-fill-color-lighter: #fbfcfe;
+  --el-fill-color-blank: #ffffff;
+  --el-bg-color: #ffffff;
+  --el-bg-color-page: #f5f6f8;
+  --el-font-size-base: 13px;
+  --el-component-size: 32px;
+  --el-component-size-small: 28px;
+  --el-font-family: "Microsoft YaHei UI", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+}
+
+html body {
+  font-family: var(--el-font-family);
+  font-size: 13px;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- 顶栏：做成白色卡片 ---------- */
+html body .header.el-header,
+html body .el-header.header {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 6px 6px 0 !important;
+  height: auto !important;
+}
+
+html body .header-inner {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03);
+}
+
+html body .header-inner .logo {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text) !important;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+html body .header-inner .nav-group {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+html body .header-inner .nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+html body .header-inner .nav-link {
+  height: 32px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9px;
+  color: var(--text-muted) !important;
+  font-size: 13px;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+html body .header-inner .nav-link:hover {
+  background: var(--hover);
+  color: var(--text) !important;
+}
+
+html body .header-inner .nav-link.active,
+html body .header-inner .nav-link.router-link-active {
+  background: var(--accent-soft);
+  color: var(--accent) !important;
+  font-weight: 600;
+}
+
+html body .header-inner .el-button.is-link {
+  color: var(--text-muted) !important;
+  height: 32px;
+  border-radius: 9px;
+  padding: 0 10px;
+}
+html body .header-inner .el-button.is-link:hover {
+  background: var(--hover);
+  color: var(--text) !important;
+}
+
+html body .header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* ---------- 主内容区 ---------- */
+html body .main.el-main {
+  background: transparent !important;
+  padding: 6px !important;
+}
+
+/* 表格：整块白卡 */
+html body .main .el-table {
+  background: var(--card);
+  border: 1px solid var(--border) !important;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03);
+}
+html body .main .el-table::before,
+html body .main .el-table::after {
+  display: none !important;
+}
+html body .el-table th.el-table__cell {
+  background: var(--card-soft) !important;
+  color: var(--text-muted) !important;
+  font-weight: 600;
+  font-size: 12.5px;
+  border-bottom: 1px solid var(--border-soft) !important;
+}
+html body .el-table td.el-table__cell {
+  border-bottom: 1px solid var(--border-soft) !important;
+  color: var(--text);
+}
+html body .el-table__body tr:hover > td.el-table__cell {
+  background: #f7f9fb !important;
+}
+html body .el-table__body tr.current-row > td.el-table__cell {
+  background: var(--accent-soft) !important;
+}
+html body .el-table__inner-wrapper::before {
+  display: none !important;
+}
+
+/* 卡片类容器统一 */
+html body .el-card,
+html body .detail-card,
+html body .tree-panel,
+html body .table-panel,
+html body .map-property-panel,
+html body .snapshot-panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03);
+}
+
+html body .page-header,
+html body .toolbar-row,
+html body .upload-area,
+html body .card-header {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin-bottom: 6px;
+}
+
+/* ---------- 按钮 ---------- */
+html body .el-button {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+html body .el-button--small {
+  height: 30px;
+  padding: 0 12px;
+}
+html body .el-button--mini {
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+html body .el-button:not([class*="el-button--"]) {
+  background: var(--card);
+  border-color: var(--border);
+  color: var(--text);
+}
+html body .el-button:not([class*="el-button--"]):hover {
+  background: var(--hover);
+  border-color: #d3dae5;
+  color: var(--text);
+}
+
+html body .el-button--primary {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #fff !important;
+}
+html body .el-button--primary:hover,
+html body .el-button--primary:focus {
+  background: var(--accent-hover) !important;
+  border-color: var(--accent-hover) !important;
+}
+
+/* 次要语义色改成描边样式，避免满屏红绿蓝 */
+html body .el-button--success {
+  background: var(--card) !important;
+  border-color: #cfd6e0 !important;
+  color: var(--accent) !important;
+}
+html body .el-button--success:hover {
+  background: var(--accent-soft) !important;
+  border-color: #b3bcc8 !important;
+}
+html body .el-button--danger {
+  background: var(--card) !important;
+  border-color: #f0c9c9 !important;
+  color: #b91c1c !important;
+}
+html body .el-button--danger:hover {
+  background: #fef2f2 !important;
+  border-color: #e8b4b4 !important;
+}
+html body .el-button--warning {
+  background: var(--card) !important;
+  border-color: #f0dcc0 !important;
+  color: #b45309 !important;
+}
+html body .el-button--warning:hover {
+  background: #fffbeb !important;
+}
+html body .el-button--info {
+  background: var(--card) !important;
+  border-color: var(--border) !important;
+  color: var(--text-muted) !important;
+}
+html body .el-button.is-disabled,
+html body .el-button.is-disabled:hover {
+  background: var(--card) !important;
+  border-color: var(--border-soft) !important;
+  color: var(--text-soft) !important;
+}
+html body .el-button--primary.is-disabled,
+html body .el-button--primary.is-disabled:hover {
+  background: #d3d9e2 !important;
+  border-color: #d3d9e2 !important;
+  color: #fff !important;
+}
+
+/* ---------- 输入框 / 下拉 ---------- */
+html body .el-input__wrapper,
+html body .el-select__wrapper,
+html body .el-textarea__inner {
+  border-radius: 7px;
+  background: #f7f8fa;
+  box-shadow: 0 0 0 1px var(--border-input) inset !important;
+  min-height: 32px;
+  transition: box-shadow 0.15s ease, background 0.15s ease;
+}
+html body .el-input__wrapper:hover,
+html body .el-select__wrapper:hover {
+  box-shadow: 0 0 0 1px #cfd6df inset !important;
+}
+html body .el-input__wrapper.is-focus,
+html body .el-select__wrapper.is-focused,
+html body .el-textarea__inner:focus {
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--accent) inset !important;
+}
+html body .el-input--small .el-input__wrapper,
+html body .el-select--small .el-select__wrapper {
+  min-height: 28px;
+}
+html body .el-input__inner {
+  font-size: 13px;
+  color: var(--text);
+}
+html body .el-input__inner::placeholder {
+  color: #3a444d;
+}
+
+/* ---------- 单选按钮组：分段控件 ---------- */
+html body .el-radio-group {
+  background: #f2f5f9;
+  border-radius: 9px;
+  padding: 2px;
+  gap: 2px;
+  display: inline-flex;
+}
+html body .el-radio-button__inner {
+  border: 0 !important;
+  background: transparent !important;
+  border-radius: 7px !important;
+  height: 28px;
+  line-height: 28px;
+  padding: 0 12px;
+  font-size: 12.5px;
+  color: var(--text-muted) !important;
+  box-shadow: none !important;
+}
+html body .el-radio-button__inner:hover {
+  color: var(--text) !important;
+  background: rgba(255, 255, 255, 0.7) !important;
+}
+html body .el-radio-button.is-active .el-radio-button__inner {
+  background: var(--accent) !important;
+  color: #fff !important;
+  font-weight: 600;
+}
+
+/* 复选框 / 单选框 */
+html body .el-checkbox__input.is-checked .el-checkbox__inner,
+html body .el-radio__input.is-checked .el-radio__inner {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+html body .el-checkbox__label,
+html body .el-radio__label {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+html body .el-checkbox__input.is-checked + .el-checkbox__label {
+  color: var(--text);
+}
+
+/* ---------- 页签 ---------- */
+html body .el-tabs__item {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+html body .el-tabs__item.is-active {
+  color: var(--accent);
+  font-weight: 600;
+}
+html body .el-tabs__active-bar {
+  background: var(--accent);
+}
+html body .el-tabs__nav-wrap::after {
+  height: 1px;
+  background: var(--border-soft);
+}
+
+/* ---------- 分页 ---------- */
+html body .el-pagination button,
+html body .el-pagination .el-pager li {
+  border-radius: 8px;
+  min-width: 28px;
+  height: 28px;
+  line-height: 28px;
+  font-size: 12.5px;
+}
+html body .el-pagination .el-pager li.is-active {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ---------- 树节点 ---------- */
+html body .el-tree-node__content {
+  height: 28px;
+  border-radius: 7px;
+  transition: background 0.12s ease;
+}
+html body .el-tree-node__content:hover {
+  background: var(--hover) !important;
+}
+html body .el-tree-node.is-current > .el-tree-node__content {
+  background: var(--accent-soft) !important;
+}
+html body .tree-node:hover {
+  background: #f7f9fb;
+}
+
+/* ---------- 地图展示页 ---------- */
+html body .map-display-page {
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+html body .display-toolbar,
+html body .map-toolbar {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin: 6px 6px 0;
+  padding: 8px 10px;
+  gap: 8px;
+  flex-wrap: wrap;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03);
+}
+html body .display-body {
+  flex: 1;
+  margin: 6px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  min-height: 0;
+}
+html body .canvas-wrap {
+  background: #fafbfc;
+}
+html body .empty-state {
+  color: var(--text-muted);
+}
+html body .empty-title {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ---------- 地图编辑器 ---------- */
+html body .map-editor-page {
+  background: var(--bg);
+}
+html body .editor-body {
+  gap: 6px;
+  padding: 0 6px 6px;
+}
+html body .editor-left,
+html body .editor-right {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+html body .tree-header {
+  background: var(--card-soft);
+  border-bottom: 1px solid var(--border-soft);
+}
+html body .panel-header {
+  background: var(--card-soft);
+  border-bottom: 1px solid var(--border-soft);
+}
+html body .panel-title {
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* 浮动小工具条 / 状态条 */
+html body .status-bar {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 4px 10px;
+  box-shadow: 0 2px 8px rgba(16, 24, 40, 0.06);
+}
+html body .view-tip,
+html body .view-hint,
+html body .tip-text {
+  color: var(--text-soft);
+}
+
+html body .xt-map-dock,
+html body .xt-toolbar-br {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 2px 8px rgba(16, 24, 40, 0.06);
+}
+html body .xt-dock-btn {
+  border-radius: 8px;
+}
+html body .xt-dock-btn:hover {
+  background: var(--hover);
+}
+
+/* 右下角浮动按钮 */
+html body .xt-fab-btn {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text-muted);
+  box-shadow: 0 2px 8px rgba(16, 24, 40, 0.08);
+}
+html body .xt-fab-btn:hover {
+  background: var(--accent-soft) !important;
+  border-color: #c4cbd6 !important;
+  color: var(--accent);
+}
+
+/* ---------- 弹窗 / 消息 ---------- */
+html body .el-dialog {
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 32px rgba(16, 24, 40, 0.14);
+  overflow: hidden;
+}
+html body .el-dialog__header {
+  padding: 14px 18px;
+  margin: 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+html body .el-dialog__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+html body .el-message-box {
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+html body .el-message {
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 18px rgba(16, 24, 40, 0.1);
+}
+
+/* ---------- 滚动条 ---------- */
+html body ::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+  background: transparent;
+}
+html body ::-webkit-scrollbar-thumb {
+  background: #cfd6df;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  min-height: 30px;
+}
+html body ::-webkit-scrollbar-thumb:hover {
+  background: #b3bcc8;
+  background-clip: content-box;
+}
+html body ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------- 补丁：链接按钮 / 导航 / 空状态 / 弹层 ---------- */
+html body .nav-link,
+html body .nav-link.active,
+html body .nav-link.router-link-active,
+html body .nav-link.router-link-exact-active {
+  border: 0 !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+}
+
+html body .el-button.is-link,
+html body .el-button.el-button--primary.is-link,
+html body .el-button.el-button--success.is-link {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: var(--accent) !important;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+html body .el-button.is-link:hover,
+html body .el-button.el-button--primary.is-link:hover {
+  background: var(--accent-soft) !important;
+}
+html body .el-button.el-button--danger.is-link {
+  color: #b91c1c !important;
+  background: transparent !important;
+}
+html body .el-button.el-button--danger.is-link:hover {
+  background: #fef2f2 !important;
+}
+
+html body .empty-icon {
+  color: var(--accent) !important;
+  background: var(--accent-soft) !important;
+}
+html body .empty-icon .el-icon,
+html body .empty-icon svg {
+  color: var(--accent) !important;
+}
+
+html body .canvas-wrap {
+  background: #ffffff !important;
+  /* 画布卡片四个角和左右两侧面板保持一致，不然中间这块是直角 */
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+html body .el-divider--vertical {
+  background: #e3e8ef !important;
+  margin: 0 6px !important;
+}
+
+html body .el-popper {
+  border-radius: 10px;
+}
+html body .el-select-dropdown__item {
+  font-size: 13px;
+  border-radius: 6px;
+  margin: 2px 4px;
+}
+html body .el-select-dropdown__item.is-selected {
+  color: var(--accent);
+  font-weight: 600;
+}
+html body .el-select-dropdown__item.is-hovering {
+  background: var(--hover);
+}
+html body .el-popper.is-dark {
+  border-radius: 8px;
+}
+html body .el-table img {
+  border-radius: 8px;
+}
+
+/* ---------- 补丁：编辑器 / 展示页工具栏对齐 ---------- */
+html body .map-toolbar,
+html body .display-toolbar {
+  padding: 9px 12px !important;
+  gap: 8px !important;
+  row-gap: 8px !important;
+  align-items: center !important;
+  overflow: visible !important;
+  flex-wrap: wrap;
+  /* 原样式把工具栏锁死 85px 高，两行内容 90px 放不下 → 第二行溢出后被下方卡片盖住 */
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  box-sizing: border-box !important;
+}
+
+html body .map-toolbar .el-button,
+html body .display-toolbar .el-button,
+html body .map-toolbar .el-button--small,
+html body .display-toolbar .el-button--small,
+html body .map-toolbar .el-button--mini,
+html body .display-toolbar .el-button--mini {
+  height: 32px !important;
+  padding: 0 12px !important;
+  border-radius: 10px !important;
+  margin: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+html body .map-toolbar .el-button.is-link,
+html body .display-toolbar .el-button.is-link {
+  padding: 0 8px !important;
+  height: 28px !important;
+}
+
+html body .map-toolbar .el-input__wrapper,
+html body .map-toolbar .el-select__wrapper,
+html body .display-toolbar .el-input__wrapper,
+html body .display-toolbar .el-select__wrapper {
+  min-height: 32px !important;
+  height: 32px !important;
+}
+
+html body .map-toolbar .el-radio-group,
+html body .display-toolbar .el-radio-group {
+  height: 32px !important;
+  padding: 2px !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border-radius: 9px;
+}
+html body .map-toolbar .el-radio-button,
+html body .display-toolbar .el-radio-button {
+  height: 28px !important;
+  margin: 0 !important;
+}
+html body .map-toolbar .el-radio-button__inner,
+html body .display-toolbar .el-radio-button__inner {
+  height: 28px !important;
+  line-height: 28px !important;
+  padding: 0 12px !important;
+  display: inline-flex;
+  align-items: center;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html body .map-toolbar .el-checkbox,
+html body .display-toolbar .el-checkbox {
+  height: 32px !important;
+  display: inline-flex;
+  align-items: center;
+  margin-right: 10px;
+}
+html body .map-toolbar .el-checkbox__label,
+html body .display-toolbar .el-checkbox__label {
+  line-height: 1;
+}
+
+html body .map-toolbar .el-divider--vertical,
+html body .display-toolbar .el-divider--vertical {
+  height: 18px !important;
+  margin: 0 4px !important;
+}
+
+html body .map-toolbar .el-icon,
+html body .display-toolbar .el-icon {
+  font-size: 15px;
+}
+
+/* 工具栏内重复的说明文案隐藏（画布底部 view-hint 已有同样提示） */
+html body .map-toolbar .view-tip,
+html body .display-toolbar .view-tip {
+  display: none !important;
+}
+
+/* ---------- 展示页工具栏：收紧间距，常规窗口宽度下不换行 ---------- */
+html body .display-toolbar {
+  padding: 6px 10px !important;
+  gap: 5px !important;
+  row-gap: 5px !important;
+}
+html body .display-toolbar .el-button,
+html body .display-toolbar .el-button--small,
+html body .display-toolbar .el-button--mini {
+  padding: 0 8px !important;
+}
+html body .display-toolbar .el-divider--vertical {
+  margin: 0 2px !important;
+}
+html body .display-toolbar .el-checkbox {
+  margin-right: 5px !important;
+}
+html body .display-toolbar .el-select__wrapper,
+html body .display-toolbar .el-input__wrapper {
+  padding-left: 8px !important;
+  padding-right: 6px !important;
+}
+
+/* ---------- 文档节点树：属性紧跟名称，不再被推到最右 ---------- */
+html body .tree-node .node-name {
+  font-weight: 500 !important;
+  margin-right: 12px !important;
+  color: var(--text) !important;
+  letter-spacing: 0.1px;
+}
+html body .tree-node .node-right {
+  margin-left: 0 !important;
+  margin-right: 8px !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  gap: 10px !important;
+  justify-content: flex-start;
+}
+html body .tree-node .node-attrs {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  color: var(--text-muted) !important;
+  font-size: 12.5px !important;
+}
+html body .tree-node .node-text {
+  flex: 0 1 auto !important;
+  max-width: 280px !important;
+}
+html body .tree-node .node-actions {
+  margin-left: 2px !important;
+}
+html body .tree-panel .el-tree-node__content {
+  padding-left: 2px;
+}
+html body .tree-panel .el-tree-node__expand-icon {
+  color: #9aa4b2;
+  font-size: 12px;
+}
+
+/* ---------- 工具栏：定位组提到第一行，余量按行均摊，不再整体撑开 ---------- */
+/* 以前整条工具栏 space-between，一行里每个空隙被放成 40px，看着散架；
+   现在定位组（点位/输入框/定位）用 order 提到第一行，剩下的余量由
+   enhance.js 按行小剂量分摊（上限 14px），摊不动就收紧左排。 */
+html body .map-toolbar {
+  justify-content: flex-start;
+}
+html body .map-toolbar > .xt-toolbar-br {
+  order: 1;
+}
+html body .map-toolbar > .xt-row2 {
+  order: 2;
+}
+html body .map-toolbar > .xt-hide-div {
+  display: none !important;
+}
+html body .map-toolbar > .xt-push-right {
+  margin-left: 0 !important;
+}
+html body .map-toolbar > .xt-hide {
+  display: none !important;
+}
+/* 竖分隔线两侧各 4px 太占地方，收成 2px；搜索框 120 也收一点，
+   这样第一行才装得下定位组和批量按钮 */
+html body .map-toolbar .el-divider--vertical {
+  margin-left: 2px !important;
+  margin-right: 2px !important;
+}
+html body .map-toolbar .el-input--small {
+  width: 100px !important;
+}
+/* 搜索框里的 "输入name值" 被裁掉了最后一个字（内宽 63px、文字 66px），
+   单独给它 110px，不影响点位的下拉 */
+html body .map-toolbar .el-input:has(input[placeholder^="输入name值"]) {
+  width: 110px !important;
+}
+
+/* ---------- 展示页右侧属性面板：独立圆角卡片 + 可收起 ---------- */
+/* 上下右三边的 margin 去掉了：原来 6px 的留白让面板卡片比画布卡片
+   整块内缩，四个角跟画布对不上；现在只留左边 6px 的卡片间距 */
+html body .display-right {
+  border: 1px solid var(--border) !important;
+  border-radius: 14px !important;
+  background: var(--card) !important;
+  margin: 0 0 0 6px !important;
+  min-width: 0 !important;
+  width: 320px;
+  overflow: hidden !important;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03);
+}
+html body .display-body.xt-r-collapsed .display-right {
+  overflow: hidden !important;
+  border-width: 0 !important;
+  margin: 0 !important;
+}
+/* 里面的属性面板不再套第二层边框/圆角，否则边线更粗、圆角错位 */
+html body .editor-right > .map-property-panel,
+html body .display-right > .map-property-panel {
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: auto !important;
+}
+html body .editor-right {
+  overflow: hidden !important;
+}
+
+/* ---------- 画布状态提示：不再被缩放条压住，字色也能看清 ---------- */
+html body .status-bar {
+  left: 236px !important;
+  bottom: 12px !important;
+  max-width: calc(100% - 270px);
+  background: rgba(255, 255, 255, 0.97) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  padding: 5px 10px !important;
+  font-size: 12px !important;
+  line-height: 1.55 !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html body .status-bar .view-hint,
+html body .status-bar .view-mode-hint,
+html body .status-bar .tab-hit-hint,
+html body .status-bar .tool-hint {
+  color: var(--text-muted) !important;
+  margin-left: 8px !important;
+}
+html body .status-bar .tab-hit-hint {
+  color: var(--accent) !important;
+}
+/* 路线总长：跟在“点位/路径”数量后面，用强调色分开，等宽数字避免跳动 */
+html body .status-bar .xt-path-total {
+  color: var(--accent) !important;
+  margin-left: 8px !important;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* ---------- 属性行：面板拉宽时输入框跟着长，不再留一片白 ---------- */
+html body .attr-row {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+html body .attr-row .el-input {
+  width: auto !important;
+  min-width: 0 !important;
+  flex: 1 1 0;
+}
+/* 属性名普遍比属性值长，名字那格给多一点，长键名不再被截成 allow_vehicle_typ */
+html body .attr-row .el-input:nth-child(1) {
+  flex: 1.15 1 0;
+}
+html body .attr-row .el-input:nth-child(2) {
+  flex: 1 1 0;
+}
+html body .attr-row .el-button {
+  flex: 0 0 auto;
+}
+
+/* ---------- 属性面板底部：新增属性 / 保存修改 并成一行并撑满 ---------- */
+/* 原来两个按钮是块级上下排列，中间还夹了个 height:8px 的空 div；
+   这里把容器改成 flex 换行，两个按钮各占一半宽度。 */
+html body .attrs-editor {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+}
+html body .attrs-editor > .attr-row {
+  flex: 0 0 100%;
+  width: 100%;
+}
+html body .attrs-editor > div[style*="height"] {
+  display: none !important;
+}
+html body .attrs-editor > .el-button {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 6px 4px 0 !important;
+}
+/* 两端贴齐上面的属性行，不内缩 */
+html body .attrs-editor > .el-button:first-of-type {
+  margin-left: 0 !important;
+}
+html body .attrs-editor > .el-button:last-of-type {
+  margin-right: 0 !important;
+}
+
+/* ---------- 编辑页左侧节点树：拉宽后节点与序号分列两端 ---------- */
+html body .map-node-tree .el-tree-node__label {
+  flex: 1 1 auto !important;
+  min-width: 0;
+}
+html body .map-node-tree .tree-node-label {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+html body .map-node-tree .node-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html body .map-node-tree .node-key {
+  margin-left: auto;
+  flex: 0 0 auto;
+}

@@ -1,0 +1,934 @@
+/* XmlTool UI overrides — pure CSS, no source rebuild needed.
+ * Loaded after index-iBgNcBhi.css so these win on equal specificity.
+ * Scope with html / body root to beat Vue scoped [data-v-*] selectors.
+ */
+
+/* --- 1. disabled buttons: clear contrast instead of faint pink/gray --- */
+html body .el-button.is-disabled,
+html body .el-button.is-disabled:hover,
+html body .el-button.is-disabled:focus,
+html body .el-button.is-disabled:active {
+  color: #909399 !important;
+  background: #f5f7fa !important;
+  border-color: #e4e7ed !important;
+  opacity: 1 !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+}
+html body .el-button--danger.is-disabled,
+html body .el-button--danger.is-disabled:hover {
+  color: #c45656 !important;
+  background: #fef0f0 !important;
+  border-color: #fbc4c4 !important;
+}
+html body .el-button--primary.is-disabled,
+html body .el-button--primary.is-disabled:hover {
+  color: #9aa3b1 !important;
+  background: #eef1f5 !important;
+  border-color: #e3e8ef !important;
+}
+
+/* --- 2. map editor: status bar stays but becomes translucent until hover --- */
+html body .status-bar {
+  opacity: 0.66;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+  max-width: calc(100% - 24px);
+}
+html body .status-bar:hover {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* --- 3. map editor: right panel "未选中图元" empty state — shrink to a slim hint --- */
+html body .editor-right:empty,
+html body .editor-right .el-empty {
+  min-height: 60px;
+}
+
+/* --- 4. icon-only buttons: minimum hit area + subtle hover ring for clarity --- */
+html body .el-button--mini.icon-only,
+html body .el-button.icon-only,
+html body .map-toolbar .el-button:not(:has(span:not(.el-icon))) {
+  min-width: 26px;
+  min-height: 24px;
+  padding: 0 3px;
+  border: 1px solid #dcdfe6;
+}
+html body .map-toolbar .el-button {
+  margin: 0;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+html body .map-toolbar .el-select,
+html body .map-toolbar .el-input {
+  margin: 0;
+}
+html body .map-toolbar .el-select .el-input__wrapper {
+  padding: 0 8px;
+  min-height: 24px;
+}
+html body .map-toolbar .el-input__inner {
+  height: 24px;
+  line-height: 24px;
+  font-size: 12px;
+}
+html body .map-toolbar .el-button:not(:has(span:not(.el-icon))):hover {
+  border-color: #409eff;
+  box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.18);
+}
+
+/* --- 5. tree node hit area: comfortable row height for the 1541-node topology tree --- */
+html body .map-node-tree .el-tree-node__content {
+  height: 26px;
+  cursor: pointer;
+  /* 序号列离右侧边框留 9pt（≈10px）呼吸距，避免 [n] 贴边 */
+  padding-right: 10px;
+}
+html body .map-node-tree .el-tree-node__content:hover {
+  background: #f0f7ff;
+}
+
+/* --- 6. canvas: a visible focus ring so the user knows where the editing surface is --- */
+html body .canvas-wrap {
+  background-image:
+    linear-gradient(45deg, #f0f2f5 25%, transparent 25%, transparent 75%, #f0f2f5 75%),
+    linear-gradient(45deg, #f0f2f5 25%, #ffffff 25%, #ffffff 75%, #f0f2f5 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+}
+
+/* --- 7. context menu / right-click panel: clear shadow + non-transparent bg for readability --- */
+html body .ctx-menu {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18) !important;
+}
+
+/* ============================================================
+ * 8. Floating enhancement toolbox (enhance.js)
+ * ============================================================ */
+.xt-fab {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 2999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.xt-fab-btn {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #c8ccd4;
+  background: #ffffff;
+  color: #3a3d42;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+.xt-fab-btn:hover {
+  color: #409eff;
+  background: #ecf5ff;
+  border-color: #a0cfff;
+  transform: translateY(-1px);
+}
+.xt-fab-btn.is-active {
+  color: #ffffff;
+  background: #409eff;
+  border-color: #409eff;
+}
+.xt-fab-btn.is-disabled {
+  display: none;
+}
+.xt-fab-btn svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+}
+.xt-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 72px;
+  transform: translateX(-50%) translateY(8px);
+  background: rgba(48, 52, 61, 0.92);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.4;
+  padding: 9px 18px;
+  border-radius: 6px;
+  z-index: 3000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  max-width: 70vw;
+}
+.xt-toast.is-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+/* 进度卡浮在底部中间时，把 toast 顶到它上方，两个条不叠在一起 */
+body.xt-progress-on .xt-toast {
+  bottom: 202px;
+}
+
+/* --- 8b. 应用内确认框 + 自绘提示气泡（替代原生 confirm / title） --- */
+.xt-dialog-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 24, 40, 0.32);
+  z-index: 3050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: xt-fade-in 0.12s ease;
+}
+.xt-dialog {
+  width: 420px;
+  max-width: calc(100vw - 48px);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 18px 48px rgba(16, 24, 40, 0.18);
+  padding: 18px 20px 14px;
+}
+.xt-dialog__title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.xt-dialog__body {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-muted);
+  white-space: pre-line;
+  word-break: break-word;
+}
+.xt-dialog__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+.xt-dialog__btn {
+  height: 32px;
+  min-width: 76px;
+  padding: 0 16px;
+  font-size: 13px;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.xt-dialog__btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.xt-dialog__btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.xt-dialog__btn--primary:hover {
+  background: #2b3442;
+  border-color: #2b3442;
+  color: #fff;
+}
+.xt-dialog__btn:focus,
+.xt-dialog:focus {
+  outline: none;
+}
+.xt-dialog__btn:focus-visible {
+  outline: 2px solid rgba(61, 71, 86, 0.45);
+  outline-offset: 2px;
+}
+
+.xt-tip {
+  position: fixed;
+  z-index: 3100;
+  max-width: 380px;
+  padding: 6px 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #fff;
+  background: rgba(48, 52, 61, 0.94);
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(16, 24, 40, 0.16);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+  white-space: pre-line;
+}
+.xt-tip.is-show {
+  opacity: 1;
+}
+
+@keyframes xt-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* --- 8c. 文件夹上传进度 --- */
+.xt-progress {
+  position: fixed;
+  left: 50%;
+  bottom: 96px;
+  width: 320px;
+  transform: translateX(-50%) translateY(10px);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(16, 24, 40, 0.16);
+  padding: 12px 14px;
+  z-index: 3040;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.xt-progress.is-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.xt-progress__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.xt-progress__label {
+  font-weight: 600;
+}
+.xt-progress__pct {
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  font-weight: 600;
+}
+.xt-progress__bar {
+  height: 6px;
+  border-radius: 999px;
+  background: #eef2f6;
+  overflow: hidden;
+}
+.xt-progress__bar > i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.18s ease;
+}
+.xt-progress__sub {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  min-height: 16px;
+}
+.xt-progress.is-done .xt-progress__label,
+.xt-progress.is-done .xt-progress__pct {
+  color: var(--accent);
+}
+.xt-progress.is-fail .xt-progress__label,
+.xt-progress.is-fail .xt-progress__pct {
+  color: #d9363e;
+}
+.xt-progress.is-fail .xt-progress__bar > i {
+  background: #d9363e;
+}
+
+/* --- 9. compact density (html.compact toggled from the toolbox) --- */
+html.compact .map-node-tree .el-tree-node__content {
+  height: 22px !important;
+}
+html.compact .el-tree {
+  font-size: 13px;
+}
+html.compact .el-table {
+  font-size: 12px;
+}
+html.compact .el-table td,
+html.compact .el-table th {
+  padding: 3px 0 !important;
+}
+html.compact .el-form-item {
+  margin-bottom: 10px !important;
+}
+html.compact .el-dialog__body {
+  padding: 12px 18px;
+}
+
+/* --- 10. canvas fullscreen: neutral white board instead of checkerboard --- */
+.canvas-wrap:fullscreen,
+.canvas-wrap:-webkit-full-screen {
+  background: #ffffff;
+  width: 100vw;
+  height: 100vh;
+  background-image: none;
+  overflow: auto;
+}
+
+/* --- 11. in-canvas dock: zoom controls, fit/1:1 --- */
+.xt-map-dock {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  pointer-events: none;
+}
+.xt-dock-bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #c8ccd4;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  padding: 3px;
+  pointer-events: auto;
+}
+.xt-dock-btn {
+  height: 26px;
+  min-width: 26px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: #303133;
+  font-size: 12px;
+  line-height: 24px;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.xt-dock-btn:hover {
+  background: #ecf5ff;
+  color: #409eff;
+  border-color: #a0cfff;
+}
+.xt-dock-btn.xt-dock-icon {
+  font-size: 17px;
+  font-weight: 700;
+  padding: 0;
+  line-height: 1;
+}
+.xt-dock-pct {
+  height: 26px;
+  min-width: 52px;
+  padding: 0 4px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: #303133;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  cursor: text;
+  box-sizing: border-box;
+}
+.xt-dock-pct:hover {
+  background: #f4f4f5;
+  border-color: #dcdfe6;
+}
+.xt-dock-sep {
+  width: 1px;
+  height: 18px;
+  background: #dcdfe6;
+  margin: 0 4px;
+}
+.xt-dock-input {
+  width: 56px;
+  height: 26px;
+  border: 1px solid #409eff;
+  border-radius: 5px;
+  text-align: center;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  padding: 0 2px;
+  margin: 0;
+  outline: none;
+  color: #303133;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+.canvas-wrap:fullscreen .xt-map-dock,
+.canvas-wrap:-webkit-full-screen .xt-map-dock {
+  z-index: 9999;
+}
+
+/* ============================================================
+ * 12. Side panels: drag-to-resize strips, collapse chevrons,
+ *    slim edge rails for collapsed panels (enhance.js)
+ * ============================================================ */
+html body .editor-left,
+html body .editor-right {
+  transition: width 0.18s ease;
+}
+html.xt-resizing body,
+html.xt-resizing body * {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+html.xt-resizing .editor-left,
+html.xt-resizing .editor-right {
+  transition: none;
+}
+
+/* drag strip = the panel's own wall. The hit zone is centred on the border
+ * (JS anchors it to the panel's real border box, same top/height as the panel).
+ * At rest the strip is invisible — the panel's own 1px border IS the visible
+ * line; hover/drag only darkens that same segment in neutral gray (no accent). */
+.xt-resize-handle {
+  position: absolute;
+  top: 0;
+  bottom: auto;
+  width: 12px;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  background: transparent;
+  cursor: col-resize;
+}
+.xt-resize-grip {
+  width: 2px;
+  align-self: stretch;
+  /* 面板圆角 14px：直线段正好从 y=14 到 height-14，与面板自身的边框完全等长 */
+  margin: 14px 0;
+  border-radius: 2px;
+  background: transparent;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+.xt-resize-handle:hover .xt-resize-grip,
+.xt-resize-handle.is-dragging .xt-resize-grip {
+  background: #aab4c2;
+  box-shadow: 0 0 0 1px rgba(120, 132, 150, 0.16);
+}
+
+/* chevron button pinned at vertical center of the strip (collapsed rail only) */
+.xt-panel-toggle {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 15px;
+  height: 42px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: #5a6070;
+  border: 1px solid #c8ccd4;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.xt-panel-toggle svg {
+  stroke: currentColor;
+  fill: none;
+}
+.xt-panel-toggle:hover {
+  color: #409eff;
+  background: #ecf5ff;
+  border-color: #a0cfff;
+}
+.xt-panel-toggle:hover svg {
+  stroke: #409eff;
+}
+
+/* collapse chevron sitting in the panel's own top corner (JS positions it) */
+.xt-panel-toggle.xt-panel-corner {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  transform: none;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  box-shadow: none;
+  color: #8a93a3;
+  z-index: 62;
+}
+.xt-panel-toggle.xt-panel-corner:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.xt-panel-toggle.xt-panel-corner:active {
+  background: #dde2ea;
+}
+
+/* edge rail shown while a panel is collapsed */
+.xt-panel-rail {
+  display: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 13px;
+  z-index: 55;
+  background: var(--bg);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, width 0.15s ease;
+}
+.xt-panel-rail:hover {
+  background: var(--accent-soft);
+  width: 15px;
+}
+.xt-panel-rail-left {
+  left: 0;
+  border-right: 1px solid var(--border);
+}
+.xt-panel-rail-right {
+  right: 0;
+  border-left: 1px solid var(--border);
+}
+.xt-panel-rail .xt-panel-toggle {
+  position: static;
+  top: auto;
+  transform: none;
+  width: 14px;
+  height: 52px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 4px;
+  color: #4a4f59;
+}
+.xt-panel-rail .xt-panel-toggle svg {
+  stroke: #4a4f59;
+}
+.xt-panel-rail .xt-panel-toggle:hover {
+  color: #409eff;
+  background: transparent;
+}
+.xt-panel-rail .xt-panel-toggle:hover svg {
+  stroke: #409eff;
+}
+
+/* collapsed panel: zero width, hide borders/scrollbars, keep canvas maximal */
+.editor-body.xt-l-collapsed .editor-left {
+  border-right-color: transparent;
+}
+.editor-body.xt-r-collapsed .editor-right {
+  border-left-color: transparent;
+  overflow: hidden;
+}
+
+/* ============================================================
+ * 13. Editor default density — tighter than the stock layout so
+ *     the map canvas gets as much room as possible (always on,
+ *     independent of the manual "compact mode" toggle)
+ * ============================================================ */
+
+/* --- app-level header: shrink from 60px to 44px --- */
+html body .layout > .header {
+  line-height: 44px;
+  padding: 0 16px;
+}
+html body .layout > .header .logo {
+  font-size: 16px;
+}
+html body .layout > .header .nav-group {
+  gap: 20px;
+}
+html body .layout > .header .nav-links {
+  gap: 12px;
+}
+
+/* --- main content wrapper: trim padding from 20px to 6px --- */
+html body .layout > .main {
+  padding: 6px;
+}
+
+/* narrower default side columns (enhance.js owns the live width) */
+html body .editor-left {
+  width: 230px;
+}
+html body .editor-right {
+  width: 260px;
+}
+
+/* top toolbar — allow wrap but cap at two rows */
+html body .map-toolbar {
+  flex-wrap: wrap;
+  max-height: 85px;
+  overflow: hidden;
+  padding: 2px 4px;
+  gap: 1px;
+  row-gap: 0;
+}
+/* invisible flex line-break to push "栅格层" to row 2 */
+html body .map-toolbar .xt-toolbar-br {
+  flex-basis: 100%;
+  width: 0;
+  height: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+  overflow: hidden;
+  margin-bottom: -2px;
+}
+
+/* left topology tree */
+html body .tree-header {
+  padding: 5px 10px;
+  font-size: 13px;
+}
+
+/* right property panel */
+html body .map-property-panel {
+  padding: 6px 10px;
+}
+html body .map-property-panel .panel-header {
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  font-size: 13px;
+}
+html body .map-property-panel .single-info {
+  margin-bottom: 6px;
+  line-height: 1.7;
+}
+html body .map-property-panel .panel-section-title {
+  margin: 8px 0 4px;
+}
+html body .map-property-panel .child-nodes {
+  margin-top: 8px;
+  padding-top: 8px;
+}
+html body .map-property-panel .child-tree {
+  max-height: 220px;
+}
+html body .map-property-panel .light-rows {
+  max-height: 200px;
+}
+html body .editor-right .el-form-item {
+  margin-bottom: 10px;
+}
+html body .editor-right .el-form-item__label {
+  padding-right: 8px;
+}
+html body .editor-right .el-button + .el-button {
+  margin-left: 8px;
+}
+
+/* diff / version blocks at the top/bottom of the right column */
+html body .diff-panel {
+  max-height: 180px;
+  padding: 6px 10px;
+}
+html body .diff-row {
+  padding: 3px 2px;
+}
+html body .snapshot-panel {
+  padding: 6px 10px;
+}
+html body .snapshot-panel .panel-title {
+  margin-bottom: 6px;
+}
+html body .snapshot-panel .el-table {
+  max-height: 220px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xt-fab-btn,
+  .xt-toast,
+  .xt-dock-btn,
+  .editor-left,
+  .editor-right,
+  .xt-panel-rail,
+  .xt-panel-toggle {
+    transition: none;
+  }
+}
+
+/* --- 子标签节点 增/删/改 --- */
+html body .ct-ops {
+  margin-left: auto;
+  display: inline-flex;
+  gap: 2px;
+}
+html body .ct-ops .el-button {
+  padding: 0 4px;
+  height: 18px;
+  line-height: 18px;
+  font-size: 11px;
+}
+html body .ct-edit-box {
+  margin-top: 6px;
+  border: 1px solid #dcdfe6;
+  border-radius: 4px;
+  padding: 6px;
+  background: #fafafa;
+}
+html body .ct-edit-title {
+  font-size: 12px;
+  color: #606266;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+html body .ct-edit-box .attr-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+/* --- 14. 石墨灰主色落地：提示条 / 标签的成功态不再用翠绿 --- */
+html body .el-message.el-message--success {
+  --el-message-bg-color: #f1f4f8;
+  --el-message-border-color: var(--border);
+  --el-message-text-color: var(--text);
+}
+html body .el-message.el-message--success .el-message__icon {
+  color: var(--accent);
+}
+html body .el-tag.el-tag--success {
+  --el-tag-bg-color: #eef1f5;
+  --el-tag-border-color: #d8dde5;
+  --el-tag-text-color: #3d4756;
+}
+
+/* --- 15. 文档节点页：顶部说明文案不折成“长一行+短一截” --- */
+/* 1400 宽（默认窗口）下整句单行显示；窗口收窄到放不下时自动换成两行，且两行长度均衡。 */
+html body .export-bar .tip-text {
+  max-width: none;
+  white-space: nowrap;
+  flex-shrink: 1;
+  min-width: 0;
+  color: var(--text-soft);
+}
+@media (max-width: 1360px) {
+  html body .export-bar .tip-text {
+    max-width: 300px;
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
+
+/* --- 16. 文档节点页：树形/表格视图页签与灰条底边、下划线脱开 --- */
+/* 原 58px 页签比 57px 灰条高 1px，2px 激活下划线压在灰条底边上又紧贴文字。
+   统一为 64px 行高，图标与文字间距 4px，下划线离底边 7px、离文字 6px。
+   页签头与右侧筛选条的灰色底（#f5f7fa）去掉，改用卡片白底：页签直接落在白色卡片上，
+   不再被灰底边框包围；吸顶时白底仍可遮挡下方滚动内容。 */
+html body .detail-card .detail-tabs .el-tabs__header {
+  height: 64px;
+  background: var(--card);
+}
+html body .detail-card .detail-tabs .el-tabs__nav-wrap {
+  height: 64px;
+  margin-bottom: 0;
+}
+html body .detail-card .detail-tabs .el-tabs__item {
+  height: 64px;
+  padding: 5px 24px 15px 0;
+  box-sizing: border-box;
+}
+html body .detail-card .detail-tabs .tab-label {
+  gap: 4px;
+}
+html body .detail-card .detail-tabs .el-tabs__active-bar {
+  height: 2px;
+  bottom: 7px;
+  border-radius: 1px;
+}
+html body .detail-card .detail-toolbar .tree-filter-bar {
+  height: 64px;
+  background: var(--card);
+}
+/* 表格视图的筛选栏吸顶位置跟着页签高度走：48 + 64 = 112 */
+html body .detail-card .filter-bar {
+  top: 112px;
+}
+
+/* --- 17. 文档节点页·分页表格视图：筛选控件移到顶部页签同行（与树形视图一致） --- */
+/* 表格组件原把筛选栏放在表格上方形成单独一条。这里把它 position:fixed 钉到页签头
+   (sticky，z30) 的同一矩形上（z31 在页签头之上），由 enhance.js 的 syncTableFilterBar()
+   每次随页签头 getBoundingClientRect 同步 top/left/width/height，滚轮吸顶时与页签头一起
+   贴顶；短表格、字段增删都不会被容器夹住。原 .filter-tip 说明文字收进控件末尾的 ⓘ
+   图标，悬停用 data-xt-tip 浮层显示完整文案，避免长文案挤占顶部一行。
+   控件右对齐，宽度不够时（<1180px）自动收窄输入框。 */
+html body .detail-card .filter-bar {
+  position: fixed;
+  z-index: 31;
+  margin: 0 !important;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 12px;
+  box-sizing: border-box;
+}
+html body .detail-card .filter-bar .el-form {
+  width: auto !important;
+  margin-left: auto;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+html body .detail-card .filter-bar .el-form-item {
+  margin: 0 !important;
+}
+html body .detail-card .filter-bar .el-form-item__label {
+  height: 32px;
+  line-height: 32px;
+  padding-right: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+html body .detail-card .filter-bar .filter-sep {
+  margin: 0 2px;
+}
+html body .detail-card .filter-bar .filter-tip {
+  display: none;
+}
+html body .detail-card .filter-bar .xt-filter-help {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-left: 2px;
+  border: 1px solid #cfd6e0;
+  border-radius: 50%;
+  color: var(--text-soft);
+  font: 600 12px/1 Georgia, "Times New Roman", serif;
+  font-style: italic;
+  cursor: help;
+  flex: 0 0 auto;
+  user-select: none;
+}
+html body .detail-card .filter-bar .xt-filter-help:hover {
+  color: var(--accent);
+  border-color: #b5bfcc;
+  background: var(--accent-soft);
+}
+@media (max-width: 1180px) {
+  html body .detail-card .filter-bar .el-form-item:nth-child(1) .el-input {
+    width: 140px !important;
+  }
+  html body .detail-card .filter-bar .el-form-item:nth-child(2) .el-input {
+    width: 100px !important;
+  }
+}

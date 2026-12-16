@@ -1,0 +1,18 @@
+# Build outputs (Rust / Tauri)
+new-arch/target/
+new-arch/gen/
+new-arch/dom/
+new-arch/screenshots/
+new-arch/fixtures/
+
+# Local runtime data and backups
+_dbbackup_*/
+XmlTool-app.exe
+*.db
+*.db-wal
+*.db-shm
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+*.log
