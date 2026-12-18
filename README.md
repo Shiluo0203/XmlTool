@@ -44,4 +44,4 @@ Windows 产物为 `new-arch/target/release/xml-tool-rs.exe`，可直接运行，
 - `new-arch/static/`：内嵌前端页面与资源（`assets/` 内含皮肤与交互增强脚本 `skin-sshtools.css`、`override.css`、`enhance.js`）
 - `new-arch/icons/`：应用图标
 - `release/`：可执行文件发布目录
-- `优化记录-20261209.md`：界面与交互迭代记录
+- `优化记录-20261218.md`：界面与交互迭代记录
