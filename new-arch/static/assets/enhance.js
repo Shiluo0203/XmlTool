@@ -2302,7 +2302,9 @@
     /* ---- floating toolbox: on editor/display pages keep the 3 round buttons off the right
      * property panel (they used to sit at viewport bottom-right, covering the delete column
      * and save button). Anchor them to the canvas bottom-right corner instead: 12px left of
-     * the panel, 58px from the bottom so they clear the status bar / zoom dock. ---- */
+     * the panel and flush with the bottom bars (18px from the bottom). Only lift them when
+     * their horizontal footprint would intersect the status bar / zoom dock (e.g. wide panel),
+     * in which case they clear the bar top by 8px. ---- */
     var _fabObsPanel = null, _fabRo = null;
     function positionFab() {
       safe(function () {
@@ -2310,12 +2312,12 @@
         if (!box) return;
         var panel = document.querySelector('.editor-right') || document.querySelector('.display-right');
         var right = 18, bottom = 18;
+        var vw = window.innerWidth || document.documentElement.clientWidth || 0;
+        var vh = window.innerHeight || document.documentElement.clientHeight || 0;
         if (panel) {
           var pr = panel.getBoundingClientRect();
-          var vw = window.innerWidth || document.documentElement.clientWidth || 0;
           if (pr.width > 60 && pr.right >= vw - 32) {
             right = Math.round(vw - pr.left + 12);
-            bottom = 58;
           }
           if (_fabObsPanel !== panel && typeof ResizeObserver === 'function') {
             if (_fabRo) _fabRo.disconnect();
@@ -2327,6 +2329,18 @@
           if (_fabRo) _fabRo.disconnect();
           _fabRo = null;
           _fabObsPanel = null;
+        }
+        // Avoid covering the bottom bars only when they actually share horizontal space.
+        var bw = box.offsetWidth || 38;
+        var fabLeft = vw - right - bw, fabRight = vw - right;
+        var bars = document.querySelectorAll('.status-bar, .xt-map-dock');
+        for (var i = 0; i < bars.length; i++) {
+          var br = bars[i].getBoundingClientRect();
+          if (!br.width || !br.height) continue;
+          var shareX = fabRight > br.left - 6 && fabLeft < br.right + 6;
+          if (shareX && vh - bottom > br.top - 8) {
+            bottom = Math.max(bottom, Math.round(vh - br.top) + 8);
+          }
         }
         box.style.setProperty('right', right + 'px', 'important');
         box.style.setProperty('bottom', bottom + 'px', 'important');
