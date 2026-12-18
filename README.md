@@ -6,8 +6,8 @@ XmlTool 是一个基于 Tauri 2 + Rust + SQLite 的 XML 文档解析编辑与 AG
 
 ## 当前版本
 
-- 版本：`0.1.0`
-- Windows：`release/XmlTool-0.1.0.exe`
+- 版本：`0.1.1`
+- Windows：`release/XmlTool-0.1.1.exe`
 - 运行需要 WebView2 Runtime（Windows 10/11 通常已自带）
 
 ## 功能
