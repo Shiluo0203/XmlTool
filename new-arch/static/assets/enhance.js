@@ -966,33 +966,44 @@
         if (k.tagName === 'BUTTON' && k.className && k.className.indexOf('el-button') >= 0) btns.push(k);
       }
       if (btns.length !== 2) continue;
-      var rr = row.getBoundingClientRect();
       var er = ed.getBoundingClientRect();
-      if (!rr.width || !er.width) continue;
+      if (!er.width) continue;
+      var inputs = row.querySelectorAll('.el-input');
+      var i1 = inputs[0] ? inputs[0].getBoundingClientRect() : null;
+      var i2 = inputs[1] ? inputs[1].getBoundingClientRect() : null;
       var cs = window.getComputedStyle(ed);
       var contentL = er.left + (parseFloat(cs.paddingLeft) || 0);
       var contentR = er.right - (parseFloat(cs.paddingRight) || 0);
-      var avail = Math.round(contentR - contentL);
-      var leftOff = Math.round(rr.left - contentL);
-      var rightOff = Math.round(contentR - rr.right);
-      if (leftOff < 0) leftOff = 0;
-      if (rightOff < 0) rightOff = 0;
-      /* 属性行两端不一定贴着容器内边缘（滚动条 / 内边距），
-         用剩余量反推按钮总宽，左缘对左缘、右缘对右缘，正好塞满不换行 */
-      var total = avail - leftOff - rightOff;
-      if (total < 40) { leftOff = 0; rightOff = 0; total = avail; }
-      var gap = 8;
-      var w1 = Math.floor((total - gap) / 2);
-      var w2 = total - gap - w1;
+      var avail = contentR - contentL;
       var b1 = btns[0], b2 = btns[1];
+      var leftOff, w1, gap, w2, rightOff;
+      if (i1 && i2 && i1.width > 10 && i2.width > 10) {
+        /* 两个按钮分别对齐上方第一行的「属性名」「属性值」输入框，
+           不再按整行（含右侧「删」按钮）撑满，右缘不会压到删除列。 */
+        leftOff = Math.max(0, i1.left - contentL);
+        w1 = i1.width;
+        gap = Math.max(0, i2.left - i1.right);
+        w2 = i2.width;
+        rightOff = Math.max(0, avail - leftOff - w1 - gap - w2);
+      } else {
+        var rr = row.getBoundingClientRect();
+        leftOff = Math.max(0, rr.left - contentL);
+        rightOff = Math.max(0, contentR - rr.right);
+        var total = avail - leftOff - rightOff;
+        if (total < 40) { leftOff = 0; rightOff = 0; total = avail; }
+        gap = 8;
+        w1 = Math.floor((total - gap) / 2);
+        w2 = total - gap - w1;
+      }
+      function px(v) { return (Math.round(v * 100) / 100) + 'px'; }
       b1.style.setProperty('flex', '0 0 auto', 'important');
-      b1.style.setProperty('width', w1 + 'px', 'important');
-      b1.style.setProperty('margin-left', leftOff + 'px', 'important');
-      b1.style.setProperty('margin-right', gap + 'px', 'important');
+      b1.style.setProperty('width', px(w1), 'important');
+      b1.style.setProperty('margin-left', px(leftOff), 'important');
+      b1.style.setProperty('margin-right', px(gap), 'important');
       b2.style.setProperty('flex', '0 0 auto', 'important');
-      b2.style.setProperty('width', w2 + 'px', 'important');
+      b2.style.setProperty('width', px(w2), 'important');
       b2.style.setProperty('margin-left', '0px', 'important');
-      b2.style.setProperty('margin-right', rightOff + 'px', 'important');
+      b2.style.setProperty('margin-right', px(rightOff), 'important');
       /* 面板拖动改宽时立刻重算，不用等 1.2s 的巡检 */
       if (!ed.__xtRo && typeof ResizeObserver === 'function') {
         ed.__xtRo = new ResizeObserver(function () { alignAttrButtons(); });
@@ -2283,6 +2294,42 @@
       _fbRaf = window.requestAnimationFrame(function () {
         _fbRaf = 0;
         syncTableFilterBar();
+        positionFab();
+        alignAttrButtons();
+      });
+    }
+
+    /* ---- floating toolbox: on editor/display pages keep the 3 round buttons off the right
+     * property panel (they used to sit at viewport bottom-right, covering the delete column
+     * and save button). Anchor them to the canvas bottom-right corner instead: 12px left of
+     * the panel, 58px from the bottom so they clear the status bar / zoom dock. ---- */
+    var _fabObsPanel = null, _fabRo = null;
+    function positionFab() {
+      safe(function () {
+        var box = document.querySelector('.xt-fab');
+        if (!box) return;
+        var panel = document.querySelector('.editor-right') || document.querySelector('.display-right');
+        var right = 18, bottom = 18;
+        if (panel) {
+          var pr = panel.getBoundingClientRect();
+          var vw = window.innerWidth || document.documentElement.clientWidth || 0;
+          if (pr.width > 60 && pr.right >= vw - 32) {
+            right = Math.round(vw - pr.left + 12);
+            bottom = 58;
+          }
+          if (_fabObsPanel !== panel && typeof ResizeObserver === 'function') {
+            if (_fabRo) _fabRo.disconnect();
+            _fabObsPanel = panel;
+            _fabRo = new ResizeObserver(function () { positionFab(); });
+            _fabRo.observe(panel);
+          }
+        } else if (_fabObsPanel) {
+          if (_fabRo) _fabRo.disconnect();
+          _fabRo = null;
+          _fabObsPanel = null;
+        }
+        box.style.setProperty('right', right + 'px', 'important');
+        box.style.setProperty('bottom', bottom + 'px', 'important');
       });
     }
 
@@ -2295,6 +2342,7 @@
         alignAttrButtons();
         ensurePathTotal();
         syncTableFilterBar();
+        positionFab();
         var hasTree = !!document.querySelector('.map-node-tree') || !!document.querySelector('.el-tree');
         var hasCanvas = !!document.querySelector('.canvas-wrap') || !!document.querySelector('.canvas-container');
         fab.collapse.classList.toggle('is-disabled', !hasTree);
@@ -2321,7 +2369,7 @@
     window.addEventListener('resize', function () {
       if (_tbResize) window.clearTimeout(_tbResize);
       _tbResize = window.setTimeout(function () {
-        safe(function () { syncTableFilterBar(); });
+        safe(function () { syncTableFilterBar(); positionFab(); alignAttrButtons(); });
       }, 120);
     });
     refresh();
